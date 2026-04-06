@@ -28,10 +28,10 @@ public class ClientRepository {
                 .findFirst();
     }
 
-    public Client findByName(String namePart) {
+    public List<Client> findByName(String namePart) {
         return clients.stream()
                 .filter(client -> client.getFullName().toLowerCase().contains(namePart.toLowerCase()))
-                .findFirst().get();
+                .collect(Collectors.toList());
 
     }
 

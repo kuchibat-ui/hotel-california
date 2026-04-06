@@ -7,6 +7,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.Optional;
@@ -99,9 +100,15 @@ public class ClientsController implements Initializable {
 
     }
 
-    public void handleFindByName() {
-//        String name =searchField.toString();
-//       Client client =  clientRepository.findByName(name);
-//        System.out.println(client);
+    /**
+     * метод производит поиск клиентов по фамилии и выводит в таблицу
+     * @throws IOException
+     */
+    public void handleFindByName() throws IOException {
+        clientList.clear();
+        String name =searchField.getText();
+        List<Client> clients =  clientRepository.findByName(name);
+        clientList.addAll(clients);
+        clientsTable.setItems(clientList);
     }
 }
