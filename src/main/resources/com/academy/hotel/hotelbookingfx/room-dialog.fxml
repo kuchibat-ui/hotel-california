@@ -1,26 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<DialogPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.academy.hotel.hotelbookingfx.controller.RoomsController"
-            prefWidth="500">
+<?import javafx.scene.control.DialogPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<?import javafx.scene.control.ButtonType?>
+<DialogPane
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.academy.hotel.hotelbookingfx.controller.RoomDialogController"
+      prefWidth="500">
+
     <header>
-        <Label text="Добавление номера" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <Label text="Добавление номера" style = "-fx-font-size: 16px; -fx-font-weight: bold; "/>
     </header>
+
     <content>
-        <GridPane hgap="10" vgap="10" padding="10">
+        <GridPane>
             <columnConstraints>
                 <ColumnConstraints halignment="RIGHT" prefWidth="120"/>
                 <ColumnConstraints halignment="LEFT" prefWidth="350"/>
             </columnConstraints>
-            <Label text="Номер комнаты" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-            <TextField fx:id="roomNumberField" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        </GridPane>
+            <Label text="Номер комнаты:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="roomNumberField" GridPane.rowIndex="0" GridPane.columnIndex="1" promptText="например  3400"/>
+
+            <Label text="Тип номера:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="typeComboBox" GridPane.rowIndex="1" GridPane.columnIndex="1">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Одноместный"/>
+                    <String fx:value="Двухместный"/>
+                    <String fx:value="полулюкс"/>
+                    <String fx:value="lux"/>
+                </FXCollections>
+            </items>
+            </ComboBox>
+
+        <Label text="Цена за сутки:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="priceField" GridPane.rowIndex="2" GridPane.columnIndex="1" promptText="например 3400"/>
+    </GridPane>
     </content>
+    <buttonTypes>
+        <ButtonType fx:constant="OK"/>
+        <ButtonType fx:constant="CANCEL"/>
+    </buttonTypes>
 </DialogPane>

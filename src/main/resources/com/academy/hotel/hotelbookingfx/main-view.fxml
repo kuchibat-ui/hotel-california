@@ -1,22 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.VBox?>
 
-<TabPane fx:id="mainTabPane" xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.academy.hotel.hotelbookingfx.controller.MainController"
-            prefHeight="400.0" prefWidth="600.0">
-    <Tab text="Номера">
-        <fx:include source="rooms-view.fxml" />
-    </Tab>
+<TabPane fx:id="mainTabPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.academy.hotel.hotelbookingfx.controller.MainController">
     <Tab text="Клиенты">
-
-    </Tab>
+      <content>
+         <VBox prefHeight="200.0" prefWidth="100.0" />
+      </content></Tab>
     <Tab text="Бронирования">
 
+    </Tab>
+    <Tab text="Номера">
+        <fx:include source="rooms-view.fxml" />
     </Tab>
 </TabPane>

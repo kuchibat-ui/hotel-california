@@ -1,6 +1,7 @@
 module com.academy.hotel.hotelbookingfx {
     requires javafx.controls;
     requires javafx.fxml;
+    requires jdk.jdi;
 
 
     opens com.academy.hotel.hotelbookingfx to javafx.fxml;
