@@ -10,11 +10,13 @@ public class Room {
     private String status; // Свободен, Занят, На уборке
     private double pricePerNight; // Стоимость
 
+
     public Room(String roomNumber, String type, double pricePerNight) {
         this.id = nextId++;
         this.roomNumber = roomNumber;
         this.type = type;
         this.pricePerNight = pricePerNight;
+        this.status = "СВОБОДЕН";
     }
 
     public int getId() {
