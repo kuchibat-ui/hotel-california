@@ -1,6 +1,7 @@
 package com.academy.hotel.hotelbookingfx.controller;
 
 import com.academy.hotel.hotelbookingfx.model.Room;
+import com.academy.hotel.hotelbookingfx.repository.ClientRepository;
 import com.academy.hotel.hotelbookingfx.repository.RoomRepository;
 import com.sun.jdi.ByteType;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -13,8 +14,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-
-
 import java.net.URL;
 import java.util.List;
 import java.util.Optional;
@@ -28,6 +27,7 @@ public class RoomsController implements Initializable {
 
     private RoomRepository roomRepository;
     private ObservableList<Room> roomList;
+
 
 
     @Override
@@ -56,6 +56,9 @@ public class RoomsController implements Initializable {
         typeColumn.setCellValueFactory(cellData-> new SimpleStringProperty(cellData.getValue().getType()));
         priceColumn.setCellValueFactory(cellData ->new SimpleIntegerProperty((int) cellData.getValue().getPricePerNight()).asObject());
         statusColumn.setCellValueFactory(cellData-> new SimpleStringProperty(cellData.getValue().getStatus()));
+
+
+
 //        idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
 //        numberColumn.setCellValueFactory(new PropertyValueFactory<>("roomNumber"));
 //        typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
@@ -78,29 +81,28 @@ public class RoomsController implements Initializable {
     @FXML
     private void handleAddRoom() {
         showRoomDialog(null);
-
     }
+
 
     void showRoomDialog(Room room) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/academy/hotel/hotelbookingfx/room-dialog.fxml"));
-            DialogPane dialogPane = loader.load();
-            RoomDialogController dialogController = loader.getController();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/academy/hotel/hotelbookingfx/room-dialog.fxml"));   //подгружает окно fxml
+            DialogPane dialogPane = loader.load();                                             //загружает содержимое окна fxml
+            RoomDialogController dialogController = loader.getController();                   //получает контроллер для управления полями внутри ввода
 
-            Dialog<ButtonType> dialog = new Dialog<>();
-            dialog.setDialogPane(dialogPane);
-            dialog.setTitle(room == null ? "Добавление комнаты" : "Редактирование комнаты");
+            Dialog<ButtonType> dialog = new Dialog<>();       //создается диалоговое окно, которое возвращает результат типа Button (OK/CANSEL)
+            dialog.setDialogPane(dialogPane);                 //устанавливает содержимое окна dialogPane с полями ввода
+            dialog.setTitle(room == null ? "Добавление комнаты" : "Редактирование комнаты"); //устанавливает заголовок окна с условием (ДА/НЕТ)
 
-            Optional<ButtonType> result = dialog.showAndWait();
-            if (result.isPresent() && result.get() == ButtonType.OK) {
-                Room newRoom = dialogController.getRoomData();
+            Optional<ButtonType> result = dialog.showAndWait();  //Ожидание результата от пользователя( какую кнопку нажмет)
+            if (result.isPresent() && result.get() == ButtonType.OK) {    // если ОК то
+                Room newRoom = dialogController.getRoomData();  // данные введеные отправляются методу getRoomData() на проверку и создания комнаты
                 if (newRoom == null) {
                     System.out.println("комната не сохранена");
                 } else {
                     roomRepository.save(newRoom);
                     System.out.println("комната сохранена");
                     loadRoomsData();
-
                 }
             }
 

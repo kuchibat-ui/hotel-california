@@ -6,10 +6,10 @@
 
 <TabPane fx:id="mainTabPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.academy.hotel.hotelbookingfx.controller.MainController">
     <Tab text="Клиенты">
-      <content>
-         <VBox prefHeight="200.0" prefWidth="100.0" />
-      </content></Tab>
+        <fx:include source="clients-view.fxml"/></Tab>
+
     <Tab text="Бронирования">
+        <fx:include source="bookings-view.fxml"/>
 
     </Tab>
     <Tab text="Номера">

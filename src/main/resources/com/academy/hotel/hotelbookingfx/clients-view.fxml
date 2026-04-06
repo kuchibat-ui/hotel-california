@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.academy.hotel.hotelbookingfx.controller.ClientsController">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Поиск:" />
+        <TextField fx:id="searchField" promptText="фамилия гостя" />
+        <Button fx:id="find" onAction="#handleFindByName" prefHeight="26.0" prefWidth="210.0" text=" Найти клиента по фамилии" />
+        <Button onAction="#handleAddClient" text="Добавить гостя" />
+      <Button text="Весь список гостей" />
+    </HBox>
+
+    <TableView fx:id="clientsTable" prefHeight="368.0" prefWidth="674.0">
+        <columns>
+            <TableColumn prefWidth="50" text="ID">
+                <cellValueFactory>
+                    <PropertyValueFactory property="id" />
+                </cellValueFactory>
+            </TableColumn>
+
+            <TableColumn prefWidth="80" text="Фамилия ">
+                <cellValueFactory>
+                    <PropertyValueFactory property="fullName" />
+                </cellValueFactory>
+            </TableColumn>
+
+            <TableColumn prefWidth="120" text="Номер паспорта">
+                <cellValueFactory>
+                    <PropertyValueFactory property="passport" />
+                </cellValueFactory>
+            </TableColumn>
+
+            <TableColumn prefWidth="100" text="Моб.телефон">
+                <cellValueFactory>
+                    <PropertyValueFactory property="phone" />
+                </cellValueFactory>
+            </TableColumn>
+
+            <TableColumn prefWidth="100" text="e-mail">
+                <cellValueFactory>
+                    <PropertyValueFactory property="email" />
+                </cellValueFactory>
+            </TableColumn>
+
+
+        </columns>
+    </TableView>
+
+</VBox>

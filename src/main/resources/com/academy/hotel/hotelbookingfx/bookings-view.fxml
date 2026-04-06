@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.academy.hotel.hotelbookingfx.controller.BookingsController">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Поиск:" />
+        <TextField fx:id="searchField" promptText="номер бронирования" />
+        <Button text="Найти" />
+        <Button onAction="#handleAddBooking" text="Добавить бронирование" />
+      <Button prefHeight="26.0" prefWidth="153.0" text="Свободные номера" />
+    </HBox>
+
+    <TableView fx:id="clientsTable">
+        <columns>
+            <TableColumn prefWidth="50" text="ID">
+                <cellValueFactory>
+                    <PropertyValueFactory property="id" />
+                </cellValueFactory>
+            </TableColumn>
+
+            <TableColumn prefWidth="128.0" text="Номер комнаты">
+                <cellValueFactory>
+                    <PropertyValueFactory property="roomNumber" />
+                </cellValueFactory>
+            </TableColumn>
+
+            <TableColumn prefWidth="131.199951171875" text="Фамилия гостя">
+                <cellValueFactory>
+                    <PropertyValueFactory property="checkInDate" />
+                </cellValueFactory>
+            </TableColumn>
+
+            <TableColumn prefWidth="94.39996337890625" text="Дата заезда">
+                <cellValueFactory>
+                    <PropertyValueFactory property="checkOutDate" />
+                </cellValueFactory>
+            </TableColumn>
+
+            <TableColumn prefWidth="128.0" text="Дата выезда">
+                <cellValueFactory>
+                    <PropertyValueFactory property="email" />
+                </cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
+
+</VBox>
